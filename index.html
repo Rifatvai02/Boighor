@@ -68,4 +68,160 @@ function closeCheckout(){document.getElementById('checkout').style.display='none
 document.getElementById('orderform').addEventListener('submit',e=>{e.preventDefault();let items=Object.entries(cartItems).map(([id,n])=>{let b=books.find(x=>x.id==id);return `${b.title} × ${n} = ${money(b.price*n)}`}).join('\n');let total=Object.entries(cartItems).reduce((s,[id,n])=>s+books.find(b=>b.id==id).price*n,0);let msg=`বইঘর অর্ডার\nনাম: ${customer.value}\nফোন: ${phone.value}\nঠিকানা: ${address.value}\nপেমেন্ট: ${payment.value}\nTransaction ID: ${trx.value||'দেওয়া হয়নি'}\n\nবই:\n${items}\nমোট: ${money(total)}`;let result=document.getElementById('result');if(!SHOP.whatsapp.includes('X')){result.innerHTML='<p class="notice">WhatsApp-এ অর্ডার পাঠানো হচ্ছে...</p>';window.open('https://wa.me/'+SHOP.whatsapp+'?text='+encodeURIComponent(msg),'_blank')}else{result.innerHTML='<div class="notice">এটি এখন ডেমো। WhatsApp নম্বর সেট করা হয়নি। নিচের অর্ডার মেসেজ কপি করে রাখতে পারো।</div><textarea id="msg" style="width:100%;height:150px;padding:10px;border:1px solid #ddd;border-radius:8px"></textarea><button type="button" class="primary" onclick="navigator.clipboard.writeText(document.getElementById(\'msg\').value).then(()=>alert(\'কপি হয়েছে\'))">অর্ডার মেসেজ কপি করুন</button>';document.getElementById('msg').value=msg;}});
 render();
 </script>
+ <!-- ========== BOIGHOR CONTACT & SELLER SYSTEM ========== -->
+
+<style>
+.boighor-section {
+  max-width: 550px;
+  margin: 30px auto;
+  padding: 22px;
+  background: #f5f9f5;
+  border-radius: 14px;
+  font-family: Arial, sans-serif;
+}
+.boighor-section h2 {
+  text-align: center;
+  color: #198754;
+}
+.boighor-section p {
+  text-align: center;
+}
+.boighor-btn {
+  display: block;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 10px 0;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+.boighor-section input,
+.boighor-section select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+.boighor-section button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background: #168b50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+
+<!-- CONTACT SECTION -->
+<section class="boighor-section">
+  <h2>📞 বইঘরের সাথে যোগাযোগ</h2>
+  <p>আমাদের সাথে যোগাযোগ করুন।</p>
+
+  <a class="boighor-btn"
+     style="background:#168b50"
+     href="https://wa.me/8801922527286">
+    WhatsApp করুন
+  </a>
+
+  <a class="boighor-btn"
+     style="background:#2563eb"
+     href="tel:+8801949734186">
+    📞 01949734186
+  </a>
+
+  <a class="boighor-btn"
+     style="background:#2563eb"
+     href="tel:+8801922527286">
+    📞 01922527286
+  </a>
+
+  <a class="boighor-btn"
+     style="background:#2563eb"
+     href="tel:+8801411752386">
+    📞 01411752386
+  </a>
+
+  <a class="boighor-btn"
+     style="background:#444"
+     href="mailto:chowdhuryrifat186@gmail.com">
+    ✉️ Email করুন
+  </a>
+</section>
+
+<!-- SELLER SUBMISSION FORM -->
+<section class="boighor-section">
+  <h2>📚 আপনার বই বিক্রি করুন</h2>
+  <p>বইয়ের তথ্য পূরণ করে WhatsApp-এ পাঠান।</p>
+
+  <form id="sellerForm">
+
+    <input id="sellerName"
+      placeholder="আপনার নাম" required>
+
+    <input id="sellerPhone"
+      type="tel"
+      placeholder="আপনার ফোন নম্বর" required>
+
+    <input id="bookName"
+      placeholder="বইয়ের নাম" required>
+
+    <input id="author"
+      placeholder="লেখকের নাম">
+
+    <input id="bookPrice"
+      type="number"
+      min="1"
+      placeholder="বইয়ের দাম (টাকা)" required>
+
+    <select id="bookCondition" required>
+      <option value="">বইয়ের অবস্থা নির্বাচন করুন</option>
+      <option>নতুনের মতো</option>
+      <option>ভালো</option>
+      <option>ব্যবহৃত</option>
+    </select>
+
+    <input id="sellerLocation"
+      placeholder="জেলা ও এলাকা" required>
+
+    <button type="submit">
+      WhatsApp-এ বই জমা দিন
+    </button>
+
+  </form>
+</section>
+
+<script>
+document.getElementById("sellerForm")
+.addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const message = `বইঘর - নতুন বই জমার আবেদন
+
+বিক্রেতার নাম: ${document.getElementById("sellerName").value}
+ফোন: ${document.getElementById("sellerPhone").value}
+বইয়ের নাম: ${document.getElementById("bookName").value}
+লেখক: ${document.getElementById("author").value}
+দাম: ${document.getElementById("bookPrice").value} টাকা
+অবস্থা: ${document.getElementById("bookCondition").value}
+এলাকা: ${document.getElementById("sellerLocation").value}
+
+আমি বইটি বিক্রি করতে চাই।`;
+
+  const url =
+    "https://wa.me/8801922527286?text=" +
+    encodeURIComponent(message);
+
+  window.open(url, "_blank");
+});
+</script>
+
+<!-- ========== END BOIGHOR SYSTEM ========== -->
 </body></html>
